@@ -9,6 +9,7 @@ import {
 import Plate from '../../components/Plate';
 import { api } from '../../lib/api';
 import { Sede, Servicio, Vehiculo, Reserva } from '../../types';
+import { horaParaApi } from '../../lib/reservas';
 
 const HORARIOS = [
   '08:00', '09:00', '10:00', '10:30', '11:30', '12:30', 
@@ -136,7 +137,7 @@ export default function ReservarPage() {
 
       const payload = {
         fecha: formData.fecha,
-        hora: formData.hora.length === 5 ? `${formData.hora}:00` : formData.hora,
+        hora: horaParaApi(formData.hora),
         sede_id: Number(formData.sede_id),
         servicio_id: Number(formData.servicio_id),
         vehiculo_id: Number(finalVehiculoId),
